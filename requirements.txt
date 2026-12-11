@@ -1,0 +1,7 @@
+numpy
+opencv-python-headless
+pillow
+cairocffi
+scipy
+transformers
+# torch (CPU): pip install torch --index-url https://download.pytorch.org/whl/cpu
