@@ -10,3 +10,4 @@ __pycache__/
 # ห้ามเอาต้นฉบับหนังสือขึ้น repo
 *.pdf
 book.txt
+books/

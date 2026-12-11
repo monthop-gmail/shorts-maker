@@ -28,10 +28,25 @@
 
 ## ติดตั้ง
 
+macOS:
+```bash
+brew install ffmpeg cairo
+pip install -r requirements.txt
+pip install torch
+```
+
+Linux (Debian/Ubuntu):
 ```bash
 sudo apt install ffmpeg fonts-tlwg-loma-otf libcairo2
 pip install -r requirements.txt
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 ```
+
+Windows: ติดตั้ง ffmpeg (เช่น `winget install ffmpeg`) และ GTK/cairo runtime แล้ว `pip install -r requirements.txt torch` — รัน `build.sh` ผ่าน Git Bash หรือ WSL
+
+ฟอนต์ไทยหาให้อัตโนมัติ (Loma / Thonburi / Leelawadee UI) หรือกำหนดเองด้วย `SHORTS_FONT` และ `SHORTS_FONT_BOLD`
+
+## ทำต่อด้วย Claude Code
+วาง PDF ต้นฉบับไว้ที่ `books/` (ไม่ขึ้น git) แล้วสั่งเช่น “ทำตอนที่ 2 ฝนแรกและอึ่งอ่าง” — ขั้นตอนเต็มอยู่ใน `CLAUDE.md`
 
 > หมายเหตุ: เนื้อเรื่องมาจากนวนิยาย “ฤดูกาลแห่งชีวิต” โดย ใบไผ่เขียว — repo นี้เก็บเฉพาะโค้ดและบทสรุปสั้น ไม่เก็บต้นฉบับหนังสือ

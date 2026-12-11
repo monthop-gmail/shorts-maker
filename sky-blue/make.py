@@ -3,8 +3,23 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-FONT = "/usr/share/fonts/opentype/tlwg/Loma-Bold.otf"
-FONT_R = "/usr/share/fonts/opentype/tlwg/Loma.otf"
+
+def _find_font(bold):
+    """Thai font: $SHORTS_FONT / $SHORTS_FONT_BOLD, else the first that exists (Linux, macOS, Windows)."""
+    import os as _os
+    env = _os.environ.get("SHORTS_FONT_BOLD" if bold else "SHORTS_FONT")
+    cands = ([env] if env else []) + ([
+        "/usr/share/fonts/opentype/tlwg/Loma-Bold.otf", "/System/Library/Fonts/Supplemental/Thonburi.ttc",
+        "/System/Library/Fonts/Thonburi.ttc", "/Library/Fonts/Thonburi.ttc", "C:/Windows/Fonts/LeelaUIb.ttf",
+        "C:/Windows/Fonts/tahomabd.ttf"] if bold else [
+        "/usr/share/fonts/opentype/tlwg/Loma.otf", "/System/Library/Fonts/Supplemental/Thonburi.ttc",
+        "/System/Library/Fonts/Thonburi.ttc", "/Library/Fonts/Thonburi.ttc", "C:/Windows/Fonts/LeelawUI.ttf",
+        "C:/Windows/Fonts/tahoma.ttf"])
+    for p in cands:
+        if p and _os.path.exists(p): return p
+    raise SystemExit("ไม่พบฟอนต์ไทย: ตั้ง SHORTS_FONT และ SHORTS_FONT_BOLD เป็น path ของไฟล์ฟอนต์")
+FONT = _find_font(True)
+FONT_R = _find_font(False)
 OUT = os.path.dirname(os.path.abspath(__file__))
 rng = np.random.default_rng(7)
 

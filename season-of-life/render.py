@@ -7,10 +7,25 @@ import scenes as SC
 
 W, H, FPS = 1080, 1920, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
-FB = "/usr/share/fonts/opentype/tlwg/Loma-Bold.otf"
-FR = "/usr/share/fonts/opentype/tlwg/Loma.otf"
+
+def _find_font(bold):
+    """Thai font: $SHORTS_FONT / $SHORTS_FONT_BOLD, else the first that exists (Linux, macOS, Windows)."""
+    import os as _os
+    env = _os.environ.get("SHORTS_FONT_BOLD" if bold else "SHORTS_FONT")
+    cands = ([env] if env else []) + ([
+        "/usr/share/fonts/opentype/tlwg/Loma-Bold.otf", "/System/Library/Fonts/Supplemental/Thonburi.ttc",
+        "/System/Library/Fonts/Thonburi.ttc", "/Library/Fonts/Thonburi.ttc", "C:/Windows/Fonts/LeelaUIb.ttf",
+        "C:/Windows/Fonts/tahomabd.ttf"] if bold else [
+        "/usr/share/fonts/opentype/tlwg/Loma.otf", "/System/Library/Fonts/Supplemental/Thonburi.ttc",
+        "/System/Library/Fonts/Thonburi.ttc", "/Library/Fonts/Thonburi.ttc", "C:/Windows/Fonts/LeelawUI.ttf",
+        "C:/Windows/Fonts/tahoma.ttf"])
+    for p in cands:
+        if p and _os.path.exists(p): return p
+    raise SystemExit("ไม่พบฟอนต์ไทย: ตั้ง SHORTS_FONT และ SHORTS_FONT_BOLD เป็น path ของไฟล์ฟอนต์")
+FB = _find_font(True)
+FR = _find_font(False)
 XF = 0.6
-DURS = json.load(open(f"{HERE}/durs.json"))
+DURS = json.load(open(f"{HERE}/durs.json")) if os.path.exists(f"{HERE}/durs.json") else {}
 VO_AT = 0.5
 END = 3.8
 
